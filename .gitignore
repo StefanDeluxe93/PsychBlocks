@@ -1,0 +1,5 @@
+node_modules
+dist
+public/blockly-media
+*.log
+.DS_Store

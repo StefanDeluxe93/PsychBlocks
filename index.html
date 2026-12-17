@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>PsychBlocks</title>
+    <meta name="claude:search" content="Visual block-based editor for writing Lua scripts for Psych Engine (Friday Night Funkin'). Drag blocks from a categorized toolbox into a workspace and see the generated Lua code live in a side panel. Flat, minimal look with light and dark themes, in Spanish and English. Similar to Scratch or Blockly demos." />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- ───────── Barra superior ───────── -->
+      <header class="topbar">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" rx="3" fill="#C24B99" />
+            <rect x="18" y="2" width="12" height="12" rx="3" fill="#00B8D9" />
+            <rect x="2" y="18" width="12" height="12" rx="3" fill="#12B886" />
+            <rect x="18" y="18" width="12" height="12" rx="3" fill="#F9393F" />
+          </svg>
+          <span class="brand-name" data-i18n="app.name"></span>
+          <span class="badge" data-i18n="app.engineBadge"></span>
+        </div>
+
+        <input
+          id="project-name"
+          class="project-name"
+          type="text"
+          maxlength="80"
+          spellcheck="false"
+          autocomplete="off"
+          data-i18n-placeholder="topbar.projectName"
+          data-i18n-aria="topbar.projectName"
+        />
+
+        <div class="menu" id="file-menu">
+          <button id="btn-file" class="btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="file-menu-list">
+            <span data-i18n="topbar.file"></span>
+            <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div id="file-menu-list" class="menu-list" role="menu" hidden>
+            <button type="button" role="menuitem" id="act-new"><span data-i18n="file.new"></span></button>
+            <button type="button" role="menuitem" id="act-open"><span data-i18n="file.open"></span><kbd>Ctrl+O</kbd></button>
+            <hr />
+            <button type="button" role="menuitem" id="act-save"><span data-i18n="file.save"></span><kbd>Ctrl+S</kbd></button>
+            <button type="button" role="menuitem" id="act-export"><span data-i18n="file.exportLua"></span><kbd>Ctrl+E</kbd></button>
+          </div>
+        </div>
+
+        <span class="spacer"></span>
+
+        <button id="btn-toggle-side" class="btn icon only-narrow" type="button" data-i18n-title="topbar.togglePanel" data-i18n-aria="topbar.togglePanel" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <select id="lang-select" class="select" data-i18n-aria="topbar.language" data-i18n-title="topbar.language">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+        <button id="btn-theme" class="btn icon" type="button" data-i18n-title="topbar.theme" data-i18n-aria="topbar.theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+        </button>
+        <button id="btn-settings" class="btn icon" type="button" data-i18n-title="topbar.settings" data-i18n-aria="topbar.settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" /><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+        </button>
+      </header>
+
+      <!-- ───────── Zona central ───────── -->
+      <main class="main" id="main">
+        <section class="panel editor" aria-label="Workspace">
+          <div id="blockly-host" class="blockly-host"></div>
+        </section>
+
+        <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
+
+        <aside id="side-panel" class="panel side">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" id="tab-btn-lua" data-tab="lua" aria-selected="true" aria-controls="tab-lua" data-i18n="panel.lua"></button>
+            <button type="button" role="tab" id="tab-btn-inspector" data-tab="inspector" aria-selected="false" aria-controls="tab-inspector" data-i18n="panel.inspector"></button>
+          </div>
+
+          <div id="tab-lua" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-lua">
+            <div class="toolbar">
+              <button id="btn-copy" class="btn small" type="button" data-i18n="lua.copy"></button>
+              <button id="btn-edit" class="btn small" type="button" data-i18n="lua.edit"></button>
+              <button id="btn-back" class="btn small primary" type="button" data-i18n="lua.backToBlocks" hidden></button>
+              <span class="spacer"></span>
+              <label class="check small"><input id="chk-wrap" type="checkbox" /><span data-i18n="lua.wrap"></span></label>
+            </div>
+            <p id="manual-banner" class="banner" hidden data-i18n="lua.manualBanner"></p>
+            <div id="lua-editor" class="lua-editor"></div>
+          </div>
+
+          <div id="tab-inspector" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-inspector" hidden></div>
+        </aside>
+      </main>
+
+      <!-- ───────── Diagnóstico ───────── -->
+      <section id="bottom-panel" class="panel bottom" aria-label="Diagnostics">
+        <button id="btn-bottom" class="bottom-header" type="button" aria-expanded="true" data-i18n-title="panel.collapse">
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <strong data-i18n="panel.diagnostics"></strong>
+          <span id="diag-summary" class="muted"></span>
+        </button>
+        <ul id="diag-list" class="diag-list"></ul>
+      </section>
+
+      <!-- ───────── Barra de estado ───────── -->
+      <footer class="statusbar" role="status">
+        <span id="st-saved" class="st-item"></span>
+        <span id="st-blocks" class="st-item"></span>
+        <span id="st-lines" class="st-item"></span>
+        <span id="st-syntax" class="st-item"></span>
+        <span class="spacer"></span>
+        <span class="st-item" data-i18n="app.engineBadge"></span>
+      </footer>
+    </div>
+
+    <!-- Ajustes -->
+    <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title" data-i18n="settings.title"></h2>
+        <label class="field">
+          <span data-i18n="settings.theme"></span>
+          <select id="set-theme" class="select">
+            <option value="system" data-i18n="theme.system"></option>
+            <option value="light" data-i18n="theme.light"></option>
+            <option value="dark" data-i18n="theme.dark"></option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="settings.language"></span>
+          <select id="set-lang" class="select">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="check"><input id="set-autosave" type="checkbox" /><span data-i18n="settings.autosave"></span></label>
+        <label class="check"><input id="set-grid" type="checkbox" /><span data-i18n="settings.grid"></span></label>
+        <label class="check"><input id="set-wrap" type="checkbox" /><span data-i18n="settings.wrap"></span></label>
+        <div class="dialog-actions"><button class="btn primary" value="close" data-i18n="settings.close"></button></div>
+      </form>
+    </dialog>
+
+    <input id="file-input" type="file" accept=".psblocks,application/json" hidden />
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

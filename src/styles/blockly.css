@@ -1,0 +1,19 @@
+/* Ajustes visuales sobre Blockly para que combine con la interfaz plana de PsychBlocks. */
+
+.blockly-host .blocklyToolboxDiv {
+  font-family: var(--font-ui);
+  padding: 46px 4px 6px; /* deja sitio al buscador de bloques */
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.blockly-host .blocklyFlyout { border-right: 1px solid var(--border); }
+
+/* Cuadrícula: el color sigue al tema y se puede ocultar desde Ajustes */
+.blockly-host pattern line { stroke: var(--grid-line) !important; }
+.blockly-host.no-grid pattern line { stroke: transparent !important; }
+
+/* El menú contextual y los desplegables usan colores del tema */
+.blocklyContextMenu, .blocklyDropdownMenu, .blocklyWidgetDiv .blocklyMenu {
+  font-family: var(--font-ui);
+}

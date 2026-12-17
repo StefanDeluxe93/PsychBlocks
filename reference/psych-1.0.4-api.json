@@ -1,0 +1,5117 @@
+{
+  "psychEngineVersion": "1.0.4",
+  "note": "Generado por scripts/extract-api.mjs a partir del código fuente oficial. No editar a mano.",
+  "functions": [
+    {
+      "name": "achievementExists",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "backend/Achievements.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addAchievementScore",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        },
+        {
+          "name": "saveIfNotUnlocked",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "backend/Achievements.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addAnimation",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "frames",
+          "type": "Any",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Float",
+          "optional": true,
+          "default": "24"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addAnimationByIndices",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "indices",
+          "type": "Any",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Float",
+          "optional": true,
+          "default": "24"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addAnimationByIndicesLoop",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "indices",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Int",
+          "optional": true,
+          "default": "24"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "addAnimationByPrefix",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Float",
+          "optional": true,
+          "default": "24"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addAnimationBySymbol",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "symbol",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Float",
+          "optional": true,
+          "default": "24"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "matX",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "matY",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FlxAnimateFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addAnimationBySymbolIndices",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "symbol",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "indices",
+          "type": "Any",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "framerate",
+          "type": "Float",
+          "optional": true,
+          "default": "24"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "matX",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "matY",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FlxAnimateFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addCameraFollowPoint",
+      "params": [
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addCameraScroll",
+      "params": [
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addCharacterToList",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addHaxeLibrary",
+      "params": [
+        {
+          "name": "libName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "libPackage",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/HScript.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addHealth",
+      "params": [
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addHits",
+      "params": [
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addHScript",
+      "params": [
+        {
+          "name": "scriptFile",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "ignoreAlreadyRunning",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addInstance",
+      "params": [
+        {
+          "name": "objectName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "inFront",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addLuaScript",
+      "params": [
+        {
+          "name": "luaFile",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "ignoreAlreadyRunning",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "inFront",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addLuaText",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addMisses",
+      "params": [
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addOffset",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "anim",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addScore",
+      "params": [
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "addToGroup",
+      "params": [
+        {
+          "name": "group",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "Int",
+          "optional": true,
+          "default": "-1"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "anyGamepadJustPressed",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "anyGamepadPressed",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "anyGamepadReleased",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "callMethod",
+      "params": [
+        {
+          "name": "funcToRun",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "callMethodFromClass",
+      "params": [
+        {
+          "name": "className",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "funcToRun",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "callOnHScript",
+      "params": [
+        {
+          "name": "funcName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "ignoreStops",
+          "type": "Dynamic",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "ignoreSelf",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        },
+        {
+          "name": "excludeScripts",
+          "type": "Array<String>",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "excludeValues",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "callOnLuas",
+      "params": [
+        {
+          "name": "funcName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "ignoreStops",
+          "type": "Dynamic",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "ignoreSelf",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        },
+        {
+          "name": "excludeScripts",
+          "type": "Array<String>",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "excludeValues",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "callOnScripts",
+      "params": [
+        {
+          "name": "funcName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "ignoreStops",
+          "type": "Dynamic",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "ignoreSelf",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        },
+        {
+          "name": "excludeScripts",
+          "type": "Array<String>",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "excludeValues",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "callScript",
+      "params": [
+        {
+          "name": "luaFile",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "funcName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "cameraFade",
+      "params": [
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "forced",
+          "type": "Bool",
+          "optional": false
+        },
+        {
+          "name": "fadeOut",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "cameraFlash",
+      "params": [
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "forced",
+          "type": "Bool",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "cameraSetTarget",
+      "params": [
+        {
+          "name": "target",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "cameraShake",
+      "params": [
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "intensity",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "cancelTimer",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "cancelTween",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "changeDiscordClientID",
+      "params": [
+        {
+          "name": "newID",
+          "type": "String",
+          "optional": true
+        }
+      ],
+      "file": "backend/Discord.hx",
+      "deprecated": false
+    },
+    {
+      "name": "changeDiscordPresence",
+      "params": null,
+      "file": "backend/Discord.hx",
+      "deprecated": false
+    },
+    {
+      "name": "characterDance",
+      "params": [
+        {
+          "name": "character",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "characterPlayAnim",
+      "params": [
+        {
+          "name": "character",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "anim",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "forced",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "checkFileExists",
+      "params": [
+        {
+          "name": "filename",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "absolute",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "close",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "closeCustomSubstate",
+      "params": null,
+      "file": "psychlua/CustomSubstate.hx",
+      "deprecated": false
+    },
+    {
+      "name": "createInstance",
+      "params": [
+        {
+          "name": "variableToSave",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "args",
+          "type": "Array<Dynamic>",
+          "optional": true
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "debugPrint",
+      "params": [
+        {
+          "name": "text",
+          "type": "Dynamic",
+          "optional": true,
+          "default": "''"
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": true,
+          "default": "'WHITE'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "deleteFile",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "ignoreModFolders",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "absolute",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "directoryFileList",
+      "params": [
+        {
+          "name": "folder",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "doTweenAlpha",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "vars",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "doTweenAngle",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "vars",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "doTweenColor",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "vars",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "targetColor",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "doTweenX",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "vars",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "doTweenY",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "vars",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "doTweenZoom",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "endSong",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "eraseSaveData",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "exitSong",
+      "params": [
+        {
+          "name": "skipTransition",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "flushSaveData",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "FlxColor",
+      "params": [
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "gamepadAnalogX",
+      "params": [
+        {
+          "name": "id",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "leftStick",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "gamepadAnalogY",
+      "params": [
+        {
+          "name": "id",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "leftStick",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "gamepadJustPressed",
+      "params": [
+        {
+          "name": "id",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "gamepadPressed",
+      "params": [
+        {
+          "name": "id",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "gamepadReleased",
+      "params": [
+        {
+          "name": "id",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getAchievementScore",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "backend/Achievements.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getCameraFollowX",
+      "params": null,
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getCameraFollowY",
+      "params": null,
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getCameraScrollX",
+      "params": null,
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getCameraScrollY",
+      "params": null,
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getCharacterX",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getCharacterY",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getColorFromHex",
+      "params": [
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getColorFromName",
+      "params": [
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getColorFromString",
+      "params": [
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getDataFromSave",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "field",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "Dynamic",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getFileTranslation",
+      "params": [
+        {
+          "name": "key",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "backend/Language.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getGraphicMidpointX",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getGraphicMidpointY",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getHealth",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getMidpointX",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getMidpointY",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getModSetting",
+      "params": [
+        {
+          "name": "saveTag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "modName",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getMouseX",
+      "params": [
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": true,
+          "default": "'game'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getMouseY",
+      "params": [
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": true,
+          "default": "'game'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getObjectOrder",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "group",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getPixelColor",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "x",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Int",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getProperty",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "allowMaps",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getPropertyFromClass",
+      "params": [
+        {
+          "name": "classVar",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "allowMaps",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getPropertyFromGroup",
+      "params": [
+        {
+          "name": "group",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "variable",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "allowMaps",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getPropertyLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "getRandomBool",
+      "params": [
+        {
+          "name": "chance",
+          "type": "Float",
+          "optional": true,
+          "default": "50"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getRandomFloat",
+      "params": [
+        {
+          "name": "min",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        },
+        {
+          "name": "exclude",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getRandomInt",
+      "params": [
+        {
+          "name": "min",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "Int",
+          "optional": true,
+          "default": "FlxMath.MAX_VALUE_INT"
+        },
+        {
+          "name": "exclude",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getRunningScripts",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getScreenPositionX",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": true,
+          "default": "'game'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getScreenPositionY",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": true,
+          "default": "'game'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getShaderBool",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getShaderBoolArray",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getShaderFloat",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getShaderFloatArray",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getShaderInt",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getShaderIntArray",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getSongPosition",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getSoundPitch",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getSoundTime",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getSoundVolume",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getTextFont",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getTextFromFile",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "ignoreModFolders",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getTextSize",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getTextString",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getTextWidth",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getTranslationPhrase",
+      "params": [
+        {
+          "name": "key",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "defaultPhrase",
+          "type": "String",
+          "optional": true
+        },
+        {
+          "name": "values",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "backend/Language.hx",
+      "deprecated": false
+    },
+    {
+      "name": "getVar",
+      "params": [
+        {
+          "name": "varName",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "initLuaShader",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "initSaveData",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "folder",
+          "type": "String",
+          "optional": true,
+          "default": "'psychenginemods'"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "insertToCustomSubstate",
+      "params": null,
+      "file": "psychlua/CustomSubstate.hx",
+      "deprecated": false
+    },
+    {
+      "name": "instanceArg",
+      "params": [
+        {
+          "name": "instanceName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "isAchievementUnlocked",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "backend/Achievements.hx",
+      "deprecated": false
+    },
+    {
+      "name": "isRunning",
+      "params": [
+        {
+          "name": "scriptFile",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "keyboardJustPressed",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "keyboardPressed",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "keyboardReleased",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "keyJustPressed",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "keyPressed",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "keyReleased",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "loadAnimateAtlas",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "folderOrImg",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "spriteJson",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "animationJson",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FlxAnimateFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "loadFrames",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "spriteType",
+          "type": "String",
+          "optional": true,
+          "default": "'auto'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "loadGraphic",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "gridX",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "gridY",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "loadMultipleFrames",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "images",
+          "type": "Array<String>",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "loadSong",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "difficultyNum",
+          "type": "Int",
+          "optional": true,
+          "default": "-1"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "luaSoundExists",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "luaSpriteAddAnimationByIndices",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "indices",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Int",
+          "optional": true,
+          "default": "24"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "luaSpriteAddAnimationByPrefix",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "framerate",
+          "type": "Int",
+          "optional": true,
+          "default": "24"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "luaSpriteExists",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "luaSpriteMakeGraphic",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "width",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "height",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "luaSpritePlayAnimation",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "forced",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "luaTextExists",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "makeAnimatedLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "spriteType",
+          "type": "String",
+          "optional": true,
+          "default": "'auto'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "makeFlxAnimateSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "loadFolder",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FlxAnimateFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "makeGraphic",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "width",
+          "type": "Int",
+          "optional": true,
+          "default": "256"
+        },
+        {
+          "name": "height",
+          "type": "Int",
+          "optional": true,
+          "default": "256"
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": true,
+          "default": "'FFFFFF'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "makeLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "makeLuaText",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        },
+        {
+          "name": "width",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "mouseClicked",
+      "params": [
+        {
+          "name": "button",
+          "type": "String",
+          "optional": true,
+          "default": "'left'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "mousePressed",
+      "params": [
+        {
+          "name": "button",
+          "type": "String",
+          "optional": true,
+          "default": "'left'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "mouseReleased",
+      "params": [
+        {
+          "name": "button",
+          "type": "String",
+          "optional": true,
+          "default": "'left'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "musicFadeIn",
+      "params": [
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "fromValue",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "toValue",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "musicFadeOut",
+      "params": [
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "toValue",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "noteTweenAlpha",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "note",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "noteTweenAngle",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "note",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "noteTweenDirection",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "note",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "noteTweenX",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "note",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "noteTweenY",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "note",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "ease",
+          "type": "String",
+          "optional": true,
+          "default": "'linear'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "objectPlayAnimation",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "forced",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "startFrame",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "objectsOverlap",
+      "params": [
+        {
+          "name": "obj1",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "obj2",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "openCustomSubstate",
+      "params": null,
+      "file": "psychlua/CustomSubstate.hx",
+      "deprecated": false
+    },
+    {
+      "name": "pauseSound",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "playAnim",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "forced",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "reverse",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "startFrame",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "playMusic",
+      "params": [
+        {
+          "name": "sound",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "volume",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "playSound",
+      "params": [
+        {
+          "name": "sound",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "volume",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        },
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "precacheImage",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "allowGPU",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "precacheMusic",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "precacheSound",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "removeFromGroup",
+      "params": [
+        {
+          "name": "group",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "Int",
+          "optional": true,
+          "default": "-1"
+        },
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "destroy",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "removeHScript",
+      "params": [
+        {
+          "name": "scriptFile",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "removeLuaScript",
+      "params": [
+        {
+          "name": "luaFile",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "removeLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "destroy",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        },
+        {
+          "name": "group",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "removeLuaText",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "destroy",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "removeSpriteShader",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "restartSong",
+      "params": [
+        {
+          "name": "skipTransition",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "resumeSound",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "runHaxeCode",
+      "params": [
+        {
+          "name": "codeToRun",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "varsToBring",
+          "type": "Any",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "funcToRun",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "funcArgs",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/HScript.hx",
+      "deprecated": false
+    },
+    {
+      "name": "runHaxeFunction",
+      "params": [
+        {
+          "name": "funcToRun",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "funcArgs",
+          "type": "Array<Dynamic>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/HScript.hx",
+      "deprecated": false
+    },
+    {
+      "name": "runTimer",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        },
+        {
+          "name": "loops",
+          "type": "Int",
+          "optional": true,
+          "default": "1"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "saveFile",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "content",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "absolute",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "scaleLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "scaleObject",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "updateHitbox",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "screenCenter",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "pos",
+          "type": "String",
+          "optional": true,
+          "default": "'xy'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setAchievementScore",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "saveIfNotUnlocked",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "backend/Achievements.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setBlendMode",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "blend",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setCameraFollowPoint",
+      "params": [
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setCameraScroll",
+      "params": [
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setCharacterX",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setCharacterY",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setDataFromSave",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "field",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setGraphicSize",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "x",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "y",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "updateHitbox",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setHealth",
+      "params": [
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setHealthBarColors",
+      "params": [
+        {
+          "name": "left",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setHits",
+      "params": [
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setLuaSpriteCamera",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "setLuaSpriteScrollFactor",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "scrollX",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "scrollY",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "setMisses",
+      "params": [
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setObjectCamera",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "camera",
+          "type": "String",
+          "optional": true,
+          "default": "'game'"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setObjectOrder",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "position",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "group",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setOnHScript",
+      "params": [
+        {
+          "name": "varName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "arg",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "ignoreSelf",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "exclusions",
+          "type": "Array<String>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setOnLuas",
+      "params": [
+        {
+          "name": "varName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "arg",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "ignoreSelf",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "exclusions",
+          "type": "Array<String>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setOnScripts",
+      "params": [
+        {
+          "name": "varName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "arg",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "ignoreSelf",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "exclusions",
+          "type": "Array<String>",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setProperty",
+      "params": [
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "allowMaps",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "allowInstances",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setPropertyFromClass",
+      "params": [
+        {
+          "name": "classVar",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "allowMaps",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "allowInstances",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setPropertyFromGroup",
+      "params": [
+        {
+          "name": "group",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "Int",
+          "optional": false
+        },
+        {
+          "name": "variable",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        },
+        {
+          "name": "allowMaps",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "allowInstances",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/ReflectionFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setPropertyLuaSprite",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "variable",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "setRatingFC",
+      "params": [
+        {
+          "name": "value",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setRatingName",
+      "params": [
+        {
+          "name": "value",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setRatingPercent",
+      "params": [
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setScore",
+      "params": [
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setScrollFactor",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "scrollX",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "scrollY",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderBool",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Bool",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderBoolArray",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "Dynamic",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderFloat",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderFloatArray",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "Dynamic",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderInt",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Int",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderIntArray",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "Dynamic",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setShaderSampler2D",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "prop",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "bitmapdataPath",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setSoundPitch",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "doPause",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setSoundTime",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setSoundVolume",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setSpriteShader",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "shader",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ShaderFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextAlignment",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "alignment",
+          "type": "String",
+          "optional": true,
+          "default": "'left'"
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextAutoSize",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Bool",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextBorder",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "size",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "style",
+          "type": "String",
+          "optional": true,
+          "default": "'outline'"
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextColor",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextFont",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "newFont",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextHeight",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "height",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextItalic",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "italic",
+          "type": "Bool",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextSize",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "size",
+          "type": "Int",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextString",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTextWidth",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "width",
+          "type": "Float",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/TextFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setTimeBarColors",
+      "params": [
+        {
+          "name": "left",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "setVar",
+      "params": [
+        {
+          "name": "varName",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Dynamic",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "soundFadeCancel",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "soundFadeIn",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "fromValue",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        },
+        {
+          "name": "toValue",
+          "type": "Float",
+          "optional": true,
+          "default": "1"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "soundFadeOut",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "toValue",
+          "type": "Float",
+          "optional": true,
+          "default": "0"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "startCountdown",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "startDialogue",
+      "params": [
+        {
+          "name": "dialogueFile",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "music",
+          "type": "String",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "startTween",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "vars",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "Any",
+          "optional": true,
+          "default": "null"
+        },
+        {
+          "name": "duration",
+          "type": "Float",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "Any",
+          "optional": true,
+          "default": "null"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "startVideo",
+      "params": [
+        {
+          "name": "videoFile",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "canSkip",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        },
+        {
+          "name": "forMidSong",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "shouldLoop",
+          "type": "Bool",
+          "optional": true,
+          "default": "false"
+        },
+        {
+          "name": "playOnLoad",
+          "type": "Bool",
+          "optional": true,
+          "default": "true"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "stopSound",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "stringEndsWith",
+      "params": [
+        {
+          "name": "str",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "end",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "stringSplit",
+      "params": [
+        {
+          "name": "str",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "split",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "stringStartsWith",
+      "params": [
+        {
+          "name": "str",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "start",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "stringTrim",
+      "params": [
+        {
+          "name": "str",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/ExtraFunctions.hx",
+      "deprecated": false
+    },
+    {
+      "name": "triggerEvent",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "value1",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        },
+        {
+          "name": "value2",
+          "type": "String",
+          "optional": true,
+          "default": "''"
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "unlockAchievement",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "backend/Achievements.hx",
+      "deprecated": false
+    },
+    {
+      "name": "updateHitbox",
+      "params": [
+        {
+          "name": "obj",
+          "type": "String",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    },
+    {
+      "name": "updateHitboxFromGroup",
+      "params": [
+        {
+          "name": "group",
+          "type": "String",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "Int",
+          "optional": false
+        }
+      ],
+      "file": "psychlua/DeprecatedFunctions.hx",
+      "deprecated": true
+    },
+    {
+      "name": "updateScoreText",
+      "params": [],
+      "file": "psychlua/FunkinLua.hx",
+      "deprecated": false
+    }
+  ],
+  "variables": [
+    "Function_Continue",
+    "Function_Stop",
+    "Function_StopAll",
+    "Function_StopHScript",
+    "Function_StopLua",
+    "altAnim",
+    "botPlay",
+    "boyfriendName",
+    "bpm",
+    "buildTarget",
+    "cameraZoomOnBeat",
+    "chartPath",
+    "combo",
+    "crochet",
+    "curBeat",
+    "curBpm",
+    "curDecBeat",
+    "curDecStep",
+    "curSection",
+    "curStage",
+    "curStep",
+    "currentModDirectory",
+    "dadName",
+    "deaths",
+    "defaultBoyfriendX",
+    "defaultBoyfriendY",
+    "defaultGirlfriendX",
+    "defaultGirlfriendY",
+    "defaultOpponentStrumX",
+    "defaultOpponentStrumY",
+    "defaultOpponentX",
+    "defaultOpponentY",
+    "defaultPlayerStrumX",
+    "defaultPlayerStrumY",
+    "difficulty",
+    "difficultyName",
+    "difficultyNameTranslation",
+    "difficultyPath",
+    "downscroll",
+    "flashingLights",
+    "framerate",
+    "gfName",
+    "gfSection",
+    "ghostTapping",
+    "guitarHeroSustains",
+    "hasVocals",
+    "healthBarAlpha",
+    "healthGainMult",
+    "healthLossMult",
+    "hideHud",
+    "hits",
+    "inGameOver",
+    "instakillOnMiss",
+    "isStoryMode",
+    "loadedSongName",
+    "loadedSongPath",
+    "lowQuality",
+    "luaDebugMode",
+    "luaDeprecatedWarnings",
+    "middlescroll",
+    "misses",
+    "modFolder",
+    "mustHitSection",
+    "noResetButton",
+    "noteOffset",
+    "noteSkin",
+    "noteSkinPostfix",
+    "playbackRate",
+    "practice",
+    "rating",
+    "ratingFC",
+    "ratingName",
+    "score",
+    "scoreZoom",
+    "screenHeight",
+    "screenWidth",
+    "scriptName",
+    "scrollSpeed",
+    "seenCutscene",
+    "shadersEnabled",
+    "songLength",
+    "songName",
+    "songPath",
+    "splashAlpha",
+    "splashSkin",
+    "splashSkinPostfix",
+    "startedCountdown",
+    "stepCrochet",
+    "timeBarType",
+    "totalNotesHit",
+    "totalPlayed",
+    "version",
+    "week",
+    "weekRaw"
+  ],
+  "callbacks": [
+    {
+      "name": "onCreate",
+      "params": []
+    },
+    {
+      "name": "onCreatePost",
+      "params": []
+    },
+    {
+      "name": "onDestroy",
+      "params": []
+    },
+    {
+      "name": "onUpdate",
+      "params": [
+        "elapsed"
+      ]
+    },
+    {
+      "name": "onUpdatePost",
+      "params": [
+        "elapsed"
+      ]
+    },
+    {
+      "name": "onStartCountdown",
+      "params": []
+    },
+    {
+      "name": "onCountdownStarted",
+      "params": []
+    },
+    {
+      "name": "onCountdownTick",
+      "params": [
+        "counter"
+      ]
+    },
+    {
+      "name": "onSongStart",
+      "params": []
+    },
+    {
+      "name": "onEndSong",
+      "params": []
+    },
+    {
+      "name": "onBeatHit",
+      "params": []
+    },
+    {
+      "name": "onStepHit",
+      "params": []
+    },
+    {
+      "name": "onSectionHit",
+      "params": []
+    },
+    {
+      "name": "onPause",
+      "params": []
+    },
+    {
+      "name": "onResume",
+      "params": []
+    },
+    {
+      "name": "onGameOver",
+      "params": []
+    },
+    {
+      "name": "onGameOverStart",
+      "params": []
+    },
+    {
+      "name": "onGameOverConfirm",
+      "params": [
+        "retry"
+      ]
+    },
+    {
+      "name": "onMoveCamera",
+      "params": [
+        "focus"
+      ]
+    },
+    {
+      "name": "onEvent",
+      "params": [
+        "name",
+        "value1",
+        "value2",
+        "strumTime"
+      ]
+    },
+    {
+      "name": "onEventPushed",
+      "params": [
+        "name",
+        "value1",
+        "value2",
+        "strumTime"
+      ]
+    },
+    {
+      "name": "eventEarlyTrigger",
+      "params": [
+        "name",
+        "value1",
+        "value2",
+        "strumTime"
+      ]
+    },
+    {
+      "name": "goodNoteHit",
+      "params": [
+        "membersIndex",
+        "noteData",
+        "noteType",
+        "isSustainNote"
+      ]
+    },
+    {
+      "name": "goodNoteHitPre",
+      "params": [
+        "membersIndex",
+        "noteData",
+        "noteType",
+        "isSustainNote"
+      ]
+    },
+    {
+      "name": "opponentNoteHit",
+      "params": [
+        "membersIndex",
+        "noteData",
+        "noteType",
+        "isSustainNote"
+      ]
+    },
+    {
+      "name": "opponentNoteHitPre",
+      "params": [
+        "membersIndex",
+        "noteData",
+        "noteType",
+        "isSustainNote"
+      ]
+    },
+    {
+      "name": "noteMiss",
+      "params": [
+        "membersIndex",
+        "noteData",
+        "noteType",
+        "isSustainNote"
+      ]
+    },
+    {
+      "name": "onSpawnNote",
+      "params": [
+        "membersIndex",
+        "noteData",
+        "noteType",
+        "isSustainNote",
+        "strumTime"
+      ]
+    },
+    {
+      "name": "noteMissPress",
+      "params": [
+        "direction"
+      ]
+    },
+    {
+      "name": "onKeyPress",
+      "params": [
+        "key"
+      ]
+    },
+    {
+      "name": "onKeyRelease",
+      "params": [
+        "key"
+      ]
+    },
+    {
+      "name": "onKeyPressPre",
+      "params": [
+        "key"
+      ]
+    },
+    {
+      "name": "onKeyReleasePre",
+      "params": [
+        "key"
+      ]
+    },
+    {
+      "name": "onGhostTap",
+      "params": [
+        "key"
+      ]
+    },
+    {
+      "name": "onUpdateScore",
+      "params": [
+        "miss"
+      ]
+    },
+    {
+      "name": "preUpdateScore",
+      "params": [
+        "miss"
+      ]
+    },
+    {
+      "name": "onRecalculateRating",
+      "params": []
+    },
+    {
+      "name": "onTimerCompleted",
+      "params": [
+        "tag",
+        "loops",
+        "loopsLeft"
+      ]
+    },
+    {
+      "name": "onTweenCompleted",
+      "params": [
+        "tag",
+        "vars"
+      ]
+    },
+    {
+      "name": "onSoundFinished",
+      "params": [
+        "tag"
+      ]
+    },
+    {
+      "name": "onNextDialogue",
+      "params": [
+        "counter"
+      ]
+    },
+    {
+      "name": "onSkipDialogue",
+      "params": [
+        "counter"
+      ]
+    },
+    {
+      "name": "onCustomSubstateCreate",
+      "params": [
+        "name"
+      ]
+    },
+    {
+      "name": "onCustomSubstateCreatePost",
+      "params": [
+        "name"
+      ]
+    },
+    {
+      "name": "onCustomSubstateUpdate",
+      "params": [
+        "name",
+        "elapsed"
+      ]
+    },
+    {
+      "name": "onCustomSubstateUpdatePost",
+      "params": [
+        "name",
+        "elapsed"
+      ]
+    },
+    {
+      "name": "onCustomSubstateDestroy",
+      "params": [
+        "name"
+      ]
+    }
+  ]
+}

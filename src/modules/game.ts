@@ -1,0 +1,177 @@
+// Estado del juego: puntuación, vida, canción, personajes y variables globales que Psych Engine expone a Lua.
+
+import { Order } from 'blockly/lua';
+import { B, C, D, N, S, stmt, val } from './dsl';
+import { CHARACTERS } from './shared';
+import type { BlockDef, PsychModule } from './types';
+
+const g = (n: string) => `grp.game.${n}`;
+
+/** Variables globales de solo lectura que Psych Engine pone a disposición de Lua (excepto las constantes Function_*). */
+export const GLOBAL_VARIABLES = [
+  // Canción y tiempo
+  'songName', 'songPath', 'loadedSongName', 'loadedSongPath', 'chartPath', 'songLength', 'bpm', 'curBpm', 'scrollSpeed',
+  'crochet', 'stepCrochet', 'curStep', 'curBeat', 'curSection', 'curDecStep', 'curDecBeat', 'hasVocals',
+  // Estado de la partida
+  'startedCountdown', 'inGameOver', 'mustHitSection', 'gfSection', 'altAnim', 'isStoryMode', 'seenCutscene',
+  'curStage', 'boyfriendName', 'dadName', 'gfName',
+  // Puntuación
+  'score', 'misses', 'hits', 'combo', 'deaths', 'rating', 'ratingName', 'ratingFC', 'totalPlayed', 'totalNotesHit',
+  // Dificultad y semana
+  'difficulty', 'difficultyName', 'difficultyPath', 'difficultyNameTranslation', 'week', 'weekRaw',
+  // Modificadores de juego
+  'healthGainMult', 'healthLossMult', 'playbackRate', 'guitarHeroSustains', 'instakillOnMiss', 'botPlay', 'practice',
+  // Posiciones por defecto
+  'defaultPlayerStrumX', 'defaultPlayerStrumY', 'defaultOpponentStrumX', 'defaultOpponentStrumY',
+  'defaultBoyfriendX', 'defaultBoyfriendY', 'defaultOpponentX', 'defaultOpponentY', 'defaultGirlfriendX', 'defaultGirlfriendY',
+  // Opciones del jugador
+  'downscroll', 'middlescroll', 'framerate', 'ghostTapping', 'hideHud', 'timeBarType', 'scoreZoom', 'cameraZoomOnBeat',
+  'flashingLights', 'noteOffset', 'healthBarAlpha', 'noResetButton', 'lowQuality', 'shadersEnabled',
+  'noteSkin', 'noteSkinPostfix', 'splashSkin', 'splashSkinPostfix', 'splashAlpha',
+  // Entorno
+  'screenWidth', 'screenHeight', 'scriptName', 'currentModDirectory', 'modFolder', 'version', 'buildTarget',
+  'luaDebugMode', 'luaDeprecatedWarnings',
+] as const;
+
+const globalBlock: BlockDef = {
+  type: 'psb_global',
+  shape: 'value',
+  output: null,
+  args: [D('name', GLOBAL_VARIABLES, 'curBeat')],
+  lua: ({ block }) => [String(block.getFieldValue('A0')), Order.ATOMIC],
+  covers: [...GLOBAL_VARIABLES],
+  group: g('globals'),
+};
+
+export const gameModule: PsychModule = {
+  id: 'game',
+  colour: '#E5484D',
+  blocks: [
+    globalBlock,
+    // Puntuación y vida
+    val('getHealth', 'Number', [], { group: g('score') }),
+    stmt('setHealth', [N('value', 1)], { group: g('score') }),
+    stmt('addHealth', [N('value', 0.1)], { group: g('score') }),
+    stmt('setScore', [N('value')], { group: g('score') }),
+    stmt('addScore', [N('value', 100)], { group: g('score') }),
+    stmt('setMisses', [N('value')], { group: g('score') }),
+    stmt('addMisses', [N('value', 1)], { group: g('score') }),
+    stmt('setHits', [N('value')], { group: g('score') }),
+    stmt('addHits', [N('value', 1)], { group: g('score') }),
+    stmt('setRatingName', [S('value', 'Sick!')], { group: g('score') }),
+    stmt('setRatingFC', [S('value', 'SFC')], { group: g('score') }),
+    stmt('setRatingPercent', [N('value', 1)], { group: g('score') }),
+    stmt('updateScoreText', [], { group: g('score') }),
+    stmt('setHealthBarColors', [C('left', 'FF0000'), C('right', '66FF33')], { group: g('score') }),
+    stmt('setTimeBarColors', [C('left', 'FFFFFF'), C('right', '808080')], { group: g('score') }),
+    // Control de la canción
+    stmt('startCountdown', [], { group: g('song') }),
+    stmt('endSong', [], { group: g('song') }),
+    stmt('restartSong', [B('skipTransition')], { group: g('song') }),
+    stmt('exitSong', [B('skipTransition')], { group: g('song') }),
+    stmt('loadSong', [S('name'), N('difficultyNum', -1)], { group: g('song') }),
+    stmt('startDialogue', [S('dialogueFile', 'dialogue'), S('music')], { group: g('song') }),
+    stmt('startVideo', [S('videoFile', 'video'), B('canSkip', true), B('forMidSong'), B('shouldLoop'), B('playOnLoad', true)], { group: g('song') }),
+    stmt('triggerEvent', [S('name', 'Hey!'), S('value1'), S('value2')], { group: g('song') }),
+    val('getSongPosition', 'Number', [], { group: g('song') }),
+    // Personajes
+    stmt('characterDance', [D('character', CHARACTERS, 'boyfriend')], { group: g('characters') }),
+    val('getCharacterX', 'Number', [D('type', CHARACTERS, 'boyfriend')], { group: g('characters') }),
+    val('getCharacterY', 'Number', [D('type', CHARACTERS, 'boyfriend')], { group: g('characters') }),
+    stmt('setCharacterX', [D('type', CHARACTERS, 'boyfriend'), N('value')], { group: g('characters') }),
+    stmt('setCharacterY', [D('type', CHARACTERS, 'boyfriend'), N('value')], { group: g('characters') }),
+    stmt('addCharacterToList', [S('name', 'bf-car'), D('type', CHARACTERS, 'boyfriend')], { group: g('characters') }),
+    // Substates propios
+    stmt('openCustomSubstate', [S('name', 'miSubstate'), B('pauseGame')], { group: g('substate') }),
+    stmt('closeCustomSubstate', [], { group: g('substate') }),
+    stmt('insertToCustomSubstate', [S('tag', 'sprite'), N('pos', -1)], { group: g('substate') }),
+  ],
+  messages: {
+    es: {
+      'cat.game': 'Juego',
+      'grp.game.globals': 'Variables del juego',
+      'grp.game.score': 'Puntuación y vida',
+      'grp.game.song': 'Canción',
+      'grp.game.characters': 'Personajes',
+      'grp.game.substate': 'Substates propios',
+      psb_global: '%1',
+      'psb_global.tip': 'Variable que Psych Engine pone a disposición de Lua (solo lectura).',
+      psb_getHealth: 'vida',
+      psb_setHealth: 'poner la vida en %1',
+      psb_addHealth: 'sumar %1 a la vida',
+      psb_setScore: 'poner la puntuación en %1',
+      psb_addScore: 'sumar %1 a la puntuación',
+      psb_setMisses: 'poner los fallos en %1',
+      psb_addMisses: 'sumar %1 a los fallos',
+      psb_setHits: 'poner los aciertos en %1',
+      psb_addHits: 'sumar %1 a los aciertos',
+      psb_setRatingName: 'nombre del rating: %1',
+      psb_setRatingFC: 'texto de combo completo (FC): %1',
+      psb_setRatingPercent: 'porcentaje del rating: %1',
+      psb_updateScoreText: 'actualizar el texto de puntuación',
+      psb_setHealthBarColors: 'colores de la barra de vida: izquierda %1 derecha %2',
+      psb_setTimeBarColors: 'colores de la barra de tiempo: izquierda %1 derecha %2',
+      psb_startCountdown: 'empezar la cuenta atrás',
+      psb_endSong: 'terminar la canción',
+      psb_restartSong: 'reiniciar la canción, sin transición: %1',
+      psb_exitSong: 'salir de la canción, sin transición: %1',
+      psb_loadSong: 'cargar la canción %1 con dificultad número %2',
+      psb_startDialogue: 'iniciar diálogo %1 con música %2',
+      psb_startVideo: 'reproducir video %1, se puede saltar: %2, a mitad de canción: %3, repetir: %4, empezar al cargar: %5',
+      psb_triggerEvent: 'activar evento %1 con valor 1 %2 y valor 2 %3',
+      psb_getSongPosition: 'posición de la canción (ms)',
+      psb_characterDance: 'hacer bailar a %1',
+      psb_getCharacterX: 'x de %1',
+      psb_getCharacterY: 'y de %1',
+      psb_setCharacterX: 'poner la x de %1 en %2',
+      psb_setCharacterY: 'poner la y de %1 en %2',
+      psb_addCharacterToList: 'precargar personaje %1 como %2',
+      psb_openCustomSubstate: 'abrir substate propio %1, pausar el juego: %2',
+      psb_closeCustomSubstate: 'cerrar el substate propio',
+      psb_insertToCustomSubstate: 'insertar %1 en el substate propio en la posición %2',
+    },
+    en: {
+      'cat.game': 'Game',
+      'grp.game.globals': 'Game variables',
+      'grp.game.score': 'Score and health',
+      'grp.game.song': 'Song',
+      'grp.game.characters': 'Characters',
+      'grp.game.substate': 'Custom substates',
+      psb_global: '%1',
+      'psb_global.tip': 'Variable that Psych Engine exposes to Lua (read only).',
+      psb_getHealth: 'health',
+      psb_setHealth: 'set health to %1',
+      psb_addHealth: 'add %1 to health',
+      psb_setScore: 'set score to %1',
+      psb_addScore: 'add %1 to score',
+      psb_setMisses: 'set misses to %1',
+      psb_addMisses: 'add %1 to misses',
+      psb_setHits: 'set hits to %1',
+      psb_addHits: 'add %1 to hits',
+      psb_setRatingName: 'rating name: %1',
+      psb_setRatingFC: 'full combo text (FC): %1',
+      psb_setRatingPercent: 'rating percent: %1',
+      psb_updateScoreText: 'update the score text',
+      psb_setHealthBarColors: 'health bar colors: left %1 right %2',
+      psb_setTimeBarColors: 'time bar colors: left %1 right %2',
+      psb_startCountdown: 'start the countdown',
+      psb_endSong: 'end the song',
+      psb_restartSong: 'restart the song, skip transition: %1',
+      psb_exitSong: 'exit the song, skip transition: %1',
+      psb_loadSong: 'load song %1 with difficulty number %2',
+      psb_startDialogue: 'start dialogue %1 with music %2',
+      psb_startVideo: 'play video %1, can skip: %2, mid-song: %3, loop: %4, play on load: %5',
+      psb_triggerEvent: 'trigger event %1 with value 1 %2 and value 2 %3',
+      psb_getSongPosition: 'song position (ms)',
+      psb_characterDance: 'make %1 dance',
+      psb_getCharacterX: 'x of %1',
+      psb_getCharacterY: 'y of %1',
+      psb_setCharacterX: 'set x of %1 to %2',
+      psb_setCharacterY: 'set y of %1 to %2',
+      psb_addCharacterToList: 'preload character %1 as %2',
+      psb_openCustomSubstate: 'open custom substate %1, pause game: %2',
+      psb_closeCustomSubstate: 'close the custom substate',
+      psb_insertToCustomSubstate: 'insert %1 into the custom substate at position %2',
+    },
+  },
+};
